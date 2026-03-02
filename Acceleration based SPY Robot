@@ -1,0 +1,124 @@
+#include <SoftwareSerial.h> 
+#include<LiquidCrystal.h> 
+LiquidCrystal lcd(8, 9, 10, 11, 12, 13);  //(Rs, E, D4, D5, D6, D7) 
+#define AC1 2 
+#define AC2 3 
+#define AC3 4 
+#define AC4 5 
+#define M1 A0 
+#define M2 A1 
+#define M3 A2 
+#define M4 A3 
+#define BUZZ A5 
+void beep() 
+{ 
+digitalWrite(BUZZ, HIGH); 
+delay(500); 
+digitalWrite(BUZZ, LOW); 
+delay(500); 
+} 
+void setup()  
+{ 
+lcd.begin(16,2); 
+Serial.begin(9600); 
+pinMode(AC1, INPUT);  pinMode(AC2, INPUT); 
+pinMode(AC3, INPUT);  pinMode(AC4, INPUT); 
+pinMode(M1, OUTPUT);  pinMode(M2, OUTPUT); 
+pinMode(M3, OUTPUT);  pinMode(M4, OUTPUT); 
+pinMode(BUZZ, OUTPUT); 
+digitalWrite(M1, LOW);  digitalWrite(M2, LOW); 
+digitalWrite(M3, LOW);  digitalWrite(M4, LOW); 
+lcd.clear(); 
+lcd.setCursor(0,0);            
+         //
+ column 0 , row 1 
+lcd.print("ACCLERATION BASE");           
+  lcd.setCursor(0,1);                     // column 0 , row 1 
+  lcd.print("   SPY  ROBOT   ");           // lcd print Digital Art! 
+  } 
+ 
+  void loop()  
+  { 
+     
+    if(digitalRead(AC1) && !digitalRead(AC2) && !digitalRead(AC3) &&  digitalRead(AC4))      // Ckeck for 
+command Recieved 
+    {     
+      lcd.clear(); 
+      lcd.setCursor(0,1);  
+      lcd.print("    -Forward    ");  
+   
+      digitalWrite(M1, HIGH); 
+      digitalWrite(M2, LOW); 
+      digitalWrite(M3, LOW); 
+      digitalWrite(M4, HIGH); 
+    } 
+         
+    if(!digitalRead(AC1) && digitalRead(AC2) && digitalRead(AC3) &&  !digitalRead(AC4))      // Ckeck for 
+command Recieved 
+    { 
+      lcd.clear(); 
+      lcd.setCursor(0,1);  
+      lcd.print("    -Reverse    ");  
+           
+      digitalWrite(M1, LOW); 
+      digitalWrite(M2, HIGH); 
+      digitalWrite(M3, HIGH); 
+      digitalWrite(M4, LOW); 
+    } 
+       
+    if(digitalRead(AC1) && !digitalRead(AC2) && digitalRead(AC3) &&  !digitalRead(AC4))      // Ckeck for 
+command Recieved 
+    { 
+      lcd.clear(); 
+      beep(); //beep(); 
+       
+      lcd.setCursor(0,1);  
+      lcd.print("      Left      ");  
+ 
+      digitalWrite(M1, HIGH); 
+      digitalWrite(M2, LOW); 
+      digitalWrite(M3, HIGH); 
+      digitalWrite(M4, LOW); 
+      delay(500); 
+  digitalWrite(M1, LOW); 
+      digitalWrite(M2, LOW); 
+      digitalWrite(M3, LOW); 
+      digitalWrite(M4, LOW); 
+      delay(500); 
+    } 
+        
+    if(!digitalRead(AC1) && digitalRead(AC2) && !digitalRead(AC3) &&  digitalRead(AC4))      // Ckeck for 
+command Recieved 
+    { 
+      lcd.clear(); 
+      beep(); // beep(); 
+       
+      lcd.setCursor(0,1);  
+      lcd.print("     -Right     ");  
+           
+      digitalWrite(M1, LOW); 
+      digitalWrite(M2, HIGH); 
+      digitalWrite(M3, LOW); 
+      digitalWrite(M4, HIGH); 
+      delay(500); 
+      digitalWrite(M1, LOW); 
+      digitalWrite(M2, LOW); 
+      digitalWrite(M3, LOW); 
+      digitalWrite(M4, LOW); 
+      delay(500); 
+    } 
+      
+    if(digitalRead(AC1) && digitalRead(AC2) && digitalRead(AC3) &&  digitalRead(AC4))      // Ckeck for 
+command Recieved 
+    { 
+      lcd.clear(); 
+      lcd.setCursor(0,1);  
+      lcd.print("      STOP    ");  
+         
+      digitalWrite(M1, LOW); 
+      digitalWrite(M2, LOW); 
+      digitalWrite(M3, LOW); 
+      digitalWrite(M4, LOW); 
+      delay(500); 
+    } 
+       
